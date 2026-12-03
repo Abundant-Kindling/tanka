@@ -75,7 +75,7 @@ Test material lives in a drop zone outside the repo, under the client-scoped dev
 
 This was not paranoia. On 29 Jul 2026 two client proposal PDFs, a set of client-named HTML email fixtures and a zip all landed in `examples/` in the course of testing. The first ignore rules covered only Office formats, so the HTML and the zip were untracked rather than ignored: one `git add -A` from publication. Verified fixed by dropping fake client files and confirming `git add -A --dry-run` stages none of them.
 
-**The same trap caught this file.** An earlier revision of `claude.md` recorded the verification results by naming the client documents and quoting figures out of them, and it was committed and pushed while the repo was public. The repo was set private inside fifteen minutes, with zero clones. The rule learned: the ignore list protects against files arriving, and nothing protects against a tracked file being *written* with client content in it. Ground-truth documents in a public repo describe the work generically or not at all.
+**The same trap caught this file.** An earlier revision of `CLAUDE.md` recorded the verification results by naming the client documents and quoting figures out of them, and it was committed and pushed while the repo was public. The repo was set private inside fifteen minutes, with zero clones. The rule learned: the ignore list protects against files arriving, and nothing protects against a tracked file being *written* with client content in it. Ground-truth documents in a public repo describe the work generically or not at all.
 
 ## Visibility and the history rebuild
 
@@ -159,6 +159,7 @@ If one is ever built, do not solve it by copying a skill into dotfiles as a real
 - Dates DD Mon YYYY
 - Sentence case headings
 - **Measure, never estimate.** Every ratio, word count and percentage in the skill and the examples was computed. The first draft of each example claimed figures that were not checked, and every one of them was wrong. A skill that demands honest ratios cannot publish guessed ones
+- Instruction budget: this repo's launch-loaded files total 27,841 chars of 65,000 (checked 03 Dec 2026 with `dotfiles/scripts/instruction-budget.py`). Until 03 Dec 2026 this file was a lowercase `claude.md`, which Claude Code does not load, so sessions before that date ran with no project instructions
 - The skill must survive its own checklist, with one exemption it grants itself: reference material is on the never-compress list, and this file and `SKILL.md` are reference material
 
 ## Status: shipped
@@ -182,7 +183,7 @@ Trajectory across the day: 434 lines and 5,577 words with the Wikipedia catalogu
 Where the words went, and it was not from cutting rules:
 
 - The twelve over-communication patterns were twelve subsections of prose. They are now twelve rows of a table. Same twelve patterns, same examples, same fixes
-- Explanation became instruction throughout. The file argued for each rule in the register of a ground-truth document, which is right for `claude.md` and wrong for a skill body a model reads in order to act
+- Explanation became instruction throughout. The file argued for each rule in the register of a ground-truth document, which is right for `CLAUDE.md` and wrong for a skill body a model reads in order to act
 - **Structural bloat is a parsing job** moved to `README.md` in full, numbers intact. It addresses whoever builds the ingestion pipeline, not the pass, so it was costing context on every single invocation to serve a reader who was not there
 
 **Watch `SKILL.md`.** Anthropic's documented budget for the body is under 5k tokens and it is past that at roughly 6.3k, down from 8.0k. The skill is reference material and exempt from its own compress pass, but a brevity skill has a credibility ceiling and this is at it. **Prefer replacing a section over adding one, and prefer `references/` over both.** Anything that is a look-up surface rather than a decision rule belongs behind a pointer.
@@ -191,7 +192,7 @@ Where the words went, and it was not from cutting rules:
 
 Deferred work, written at the moment of deferral. Tiers: blocker (never appears here; blockers are fixed, not listed), papercut, polish. One line each, with date.
 
-- [closed] 30 Jul - **Client identity was public in this repo for roughly an hour and remains in git history.** The repo went public 30 Jul with `claude.md` naming the client fifteen times, plus their plan tier, org-owner status and internal dev paths, and `rollout-announcement.md` naming them once. Both are neutralised at HEAD. **Neither is removed from history.** The content entered `main` in squash commit `3091f69` and is fetchable by SHA regardless of later commits, which is the same lesson this repo already learned on 29 Jul. **Accepted, Alex's call, 11 Aug 2026: the history stays.** The exposure is a client who uses a writing tool and cares about communication quality; no figures, commercials or credentials. A real purge would mean a second repo rebuild (a force-push does not delete objects, per the 29 Jul lesson), which is disproportionate to that. Closed as accepted risk, decided rather than pending; do not re-raise as drift
+- [closed] 30 Jul - **Client identity was public in this repo for roughly an hour and remains in git history.** The repo went public 30 Jul with `CLAUDE.md` naming the client fifteen times, plus their plan tier, org-owner status and internal dev paths, and `rollout-announcement.md` naming them once. Both are neutralised at HEAD. **Neither is removed from history.** The content entered `main` in squash commit `3091f69` and is fetchable by SHA regardless of later commits, which is the same lesson this repo already learned on 29 Jul. **Accepted, Alex's call, 11 Aug 2026: the history stays.** The exposure is a client who uses a writing tool and cares about communication quality; no figures, commercials or credentials. A real purge would mean a second repo rebuild (a force-push does not delete objects, per the 29 Jul lesson), which is disproportionate to that. Closed as accepted risk, decided rather than pending; do not re-raise as drift
 
 - [closed] 30 Jul - ~~The leaked repo still exists.~~ **Verified gone.** `gh api repos/{theclockworkcloud,Abundant-Kindling}/tanka-leaked-delete-me` returns 404 for both, and `theclockworkcloud` is now a user account with `repos=0`, everything having moved to the org. The object went with the repo
 - [papercut] 30 Jul - `README.md` in both repos links to `/releases`, but no release assets confirmed under the new org. Cut a release or drop the link
